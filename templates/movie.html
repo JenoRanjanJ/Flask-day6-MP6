@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ movie.title }}</h1>
+<p>{{ movie.description }}</p>
+{% if current_user.is_authenticated %}
+  <a class="btn" href="{{ url_for('add_review', movie_id=movie.id) }}">Add Review</a>
+{% else %}
+  <p class="login-note">Please <a href="{{ url_for('login') }}">log in</a> to add a review.</p>
+{% endif %}
+<h2>Reviews</h2>
+{% if reviews %}
+  <ul class="reviews">
+    {% for r in reviews %}
+      <li>
+        <strong>{{ r.user.username }}</strong> — Rating: {{ r.rating }}<br/>
+        <p>{{ r.comment }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No reviews yet.</p>
+{% endif %}
+{% endblock %}
